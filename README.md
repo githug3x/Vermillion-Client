@@ -1,8 +1,6 @@
 # Vermillion
 
 **专为 2b2t.xin 打造的 Minecraft 1.21.1 Fabric 公益性质客户端**
-
-[![License](https://img.shields.io/badge/License-MIT-red.svg)](LICENSE)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-green.svg)](https://www.minecraft.net/)
 [![Fabric](https://img.shields.io/badge/Fabric-0.16.10-blue.svg)](https://fabricmc.net/)
 [![Free](https://img.shields.io/badge/Price-100%25%20Free-brightgreen.svg)](#公益承诺)
@@ -231,4 +229,4 @@ Vermillion-Client/
 
 ## License
 
-[MIT](LICENSE)
+[MITNC](LICENSE)
