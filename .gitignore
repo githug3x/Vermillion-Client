@@ -1,4 +1,5 @@
 .gradle/
+.wrangler/
 .idea/
 *.iml
 *.ipr
