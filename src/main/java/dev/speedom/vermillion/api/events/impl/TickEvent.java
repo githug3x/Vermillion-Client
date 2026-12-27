@@ -1,0 +1,16 @@
+package dev.speedom.vermillion.api.events.impl;
+
+import dev.speedom.vermillion.api.events.Event;
+import dev.speedom.vermillion.api.events.Event;
+
+public class TickEvent extends Event {
+    private static final TickEvent instance = new TickEvent();
+
+    private TickEvent() {
+    }
+
+    public static TickEvent get(Event.Stage stage) {
+        instance.stage = stage;
+        return instance;
+    }
+}

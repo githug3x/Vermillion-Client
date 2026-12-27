@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "vermillion",
+  "version": "${version}",
+  "name": "Vermillion",
+  "description": "Vermillion",
+  "authors": [
+    "speedom"
+  ],
+  "accessWidener": "vermillion.accesswidener",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.speedom.vermillion.Vermillion"
+    ]
+  },
+  "mixins": [
+    "vermillion.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.21.1",
+    "java": ">=17"
+  },
+  "suggests": {
+    "another-mod": "*"
+  }
+}

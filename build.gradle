@@ -1,0 +1,66 @@
+plugins {
+    id 'fabric-loom' version '1.9.2'
+}
+
+base {
+    archivesName = project.archives_base_name
+}
+version = project.mod_version
+group = project.maven_group
+
+loom {
+    accessWidenerPath = file("src/main/resources/vermillion.accesswidener")
+}
+
+repositories {
+    flatDir {
+        dirs 'lib'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation name: 'baritone-api-fabric-1.21.1-1.11.2'
+    modImplementation name: 'nether-pathfinder-1.4.1'
+    modImplementation name: 'IAS-Fabric-1.21.1-9.0.2'
+    modImplementation files('lib/satin-2.0.0.jar')
+    modImplementation name: 'sodium-fabric-0.6.13+mc1.21.1'
+    implementation 'org.apiguardian:apiguardian-api:1.1.2'
+    testImplementation files('lib/junit-4.13.2.jar', 'lib/hamcrest-core-1.3.jar')
+//    include name: 'satin-2.0.0'
+    include name: 'IAS-Fabric-1.21.1-9.0.2'
+//    include name: 'baritone-api-fabric-1.21.1-1.11.2'
+    include name: 'satin-2.0.0'
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    options.compilerArgs << "-Xmaxerrs" << "2048"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+test {
+    useJUnit()
+}
+
+// 单元测试不加载游戏运行时，排除离线环境中缺失的日志终端依赖
+configurations.testRuntimeClasspath {
+    exclude group: 'net.minecrell', module: 'terminalconsoleappender'
+    exclude group: 'org.jline', module: 'jline-reader'
+    exclude group: 'org.jline', module: 'jline-terminal'
+}

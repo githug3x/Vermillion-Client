@@ -1,0 +1,17 @@
+{
+  "mio": {
+    "sounds": [
+      "vermillion:mio"
+    ]
+  },
+  "mio2": {
+    "sounds": [
+      "vermillion:mio2"
+    ]
+  },
+  "mio3": {
+    "sounds": [
+      "vermillion:mio3"
+    ]
+  }
+}
