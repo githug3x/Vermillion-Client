@@ -142,6 +142,7 @@ extends ReentrantThreadExecutor<Runnable> {
     @Inject(method={"<init>"}, at={@At(value="TAIL")})
     void postWindowInit(RunArgs args, CallbackInfo ci) {
         FontManager.init();
+        dev.speedom.vermillion.api.utils.render.Branding.applyWindowIcon(this.window);
         alienStartTs = System.currentTimeMillis();
     }
 

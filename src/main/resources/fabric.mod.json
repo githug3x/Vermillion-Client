@@ -7,6 +7,7 @@
   "authors": [
     "speedom"
   ],
+  "icon": "assets/vermillion/icon/icon_128x128.png",
   "accessWidener": "vermillion.accesswidener",
   "environment": "*",
   "entrypoints": {

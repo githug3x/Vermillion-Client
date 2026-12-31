@@ -102,7 +102,7 @@ public class Panic extends Module {
          "BreakESP",
          "Burrow",
          "Punctuation",
-         "ChatAppend",
+         "ChatModifier",
          "ClickGui",
          "InfiniteTrident",
          "ColorsModule",

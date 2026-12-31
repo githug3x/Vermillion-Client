@@ -235,10 +235,10 @@ public class DynamicIsland extends Module {
         float drawW = animWidth;
         float drawH = animHeight;
 
-        // 1) 背景模糊
-        if (blur.getValue() && Vermillion.BLUR != null) {
+        // 1) 液体玻璃背景：与 ClickGUI 使用同一后处理着色器，保持视觉统一
+        if (blur.getValue() && Vermillion.BLUR != null && drawW > 1f && drawH > 1f) {
             try {
-                Vermillion.BLUR.applyBlur(blurStrength.getValueFloat(), drawX, drawY, drawW, drawH);
+                Vermillion.BLUR.applyLiquidGlass(blurStrength.getValueFloat(), drawX, drawY, drawW, drawH, radius, 1.0f);
             } catch (Throwable ignored) {
             }
         }
@@ -248,11 +248,19 @@ public class DynamicIsland extends Module {
             drawShadow(ctx, drawX, drawY, drawW, drawH, radius, shadowRadius.getValueFloat());
         }
 
-        // 3) 背景胶囊
+        // 3) 背景胶囊 + 液体玻璃高光边缘
         int bgAlpha = (int) clamp((float) backgroundAlpha.getValue(), 0f, 255f);
         rrect(ctx, drawX, drawY, drawW, drawH, radius, new Color(0, 0, 0, bgAlpha).getRGB());
         if (bgAlpha > 8) {
-            strokeSquircle(ctx, drawX, drawY, drawW, drawH, radius, 1f, new Color(255, 255, 255, 28).getRGB());
+            strokeSquircle(ctx, drawX, drawY, drawW, drawH, radius, 1f, new Color(255, 255, 255, 52).getRGB());
+            if (drawW > radius * 2f + 2f && drawH > 6f) {
+                strokeSquircle(ctx, drawX + 1f, drawY + 1f, drawW - 2f, drawH - 2f, Math.max(1f, radius - 1f), 1f,
+                        new Color(255, 255, 255, 20).getRGB());
+                Render2DUtil.drawLine(ctx.getMatrices(), drawX + radius, drawY + 1.2f,
+                        drawX + drawW - radius, drawY + 1.2f, new Color(255, 255, 255, 68).getRGB());
+                Render2DUtil.drawLine(ctx.getMatrices(), drawX + radius, drawY + drawH - 1.2f,
+                        drawX + drawW - radius, drawY + drawH - 1.2f, new Color(176, 218, 255, 32).getRGB());
+            }
         }
 
         // 4) 内容（裁剪到岛内）

@@ -26,6 +26,7 @@ public class PacketHud extends Module implements HudElement {
 
    public PacketHud() {
       super("Packets", Module.Category.Client);
+      this.setChinese("包HUD");
       INSTANCE = this;
    }
 

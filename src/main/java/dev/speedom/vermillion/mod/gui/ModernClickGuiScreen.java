@@ -102,6 +102,8 @@ public class ModernClickGuiScreen extends Screen {
     private Setting editingSetting;
     private String editBuffer = "";
     private BindSetting listeningBind;
+    /** 绑定按键后消费紧随其后的 charTyped，避免误触发搜索框输入。 */
+    private boolean suppressNextChar;
 
     private SliderSetting draggingSlider;
     private float dragTrackX;
@@ -126,6 +128,7 @@ public class ModernClickGuiScreen extends Screen {
         this.searchFocused = false;
         this.editingSetting = null;
         this.listeningBind = null;
+        this.suppressNextChar = false;
         this.draggingSlider = null;
         this.draggingColor = null;
         this.scroll = 0.0F;
@@ -186,17 +189,30 @@ public class ModernClickGuiScreen extends Screen {
             this.expandAnim.put(module, current + (expandTarget - current) * Math.min(1.0F, dt * 14.0F));
         }
 
+        boolean liquidGlass = this.gui() != null && this.gui().liquidGlass.getValue();
+        float glassFactor = liquidGlass ? this.gui().glassOpacity.getValueFloat() / 255.0F : 1.0F;
+        int backdropTopAlpha = liquidGlass ? (int) (58 * this.openAnim) : (int) (165 * this.openAnim);
+        int backdropBottomAlpha = liquidGlass ? (int) (88 * this.openAnim) : (int) (205 * this.openAnim);
         Render2DUtil.verticalGradient(context.getMatrices(), 0, 0, context.getScaledWindowWidth(), context.getScaledWindowHeight(),
-                ColorUtil.injectAlpha(new Color(C_BACKDROP_TOP), (int) (165 * this.openAnim)),
-                ColorUtil.injectAlpha(new Color(C_BACKDROP_BOTTOM), (int) (205 * this.openAnim)));
+                ColorUtil.injectAlpha(new Color(C_BACKDROP_TOP), backdropTopAlpha),
+                ColorUtil.injectAlpha(new Color(C_BACKDROP_BOTTOM), backdropBottomAlpha));
 
-        RenderSystem.enableBlend();
-        RenderSystem.lineWidth(1.0F);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, this.openAnim);
-        context.getMatrices().push();
         float cx = this.winX + this.winW / 2.0F;
         float cy = this.winY + this.winH / 2.0F;
         float scale = 0.96F + 0.04F * this.openAnim;
+        if (liquidGlass && this.openAnim > 0.04F && Vermillion.BLUR != null) {
+            float blurWidth = this.winW * scale;
+            float blurHeight = this.winH * scale;
+            // 圆角窗口整体作为一块液体玻璃：边缘折射 + 模糊 + 高光
+            Vermillion.BLUR.applyLiquidGlass(this.gui().radius.getValueFloat(),
+                    cx - blurWidth / 2.0F, cy - blurHeight / 2.0F, blurWidth, blurHeight,
+                    14.0F, glassFactor * this.openAnim);
+        }
+
+        RenderSystem.enableBlend();
+        RenderSystem.lineWidth(1.0F);
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, this.openAnim * glassFactor);
+        context.getMatrices().push();
         context.getMatrices().translate(cx, cy, 0.0F);
         context.getMatrices().scale(scale, scale, 1.0F);
         context.getMatrices().translate(-cx, -cy, 0.0F);
@@ -209,9 +225,17 @@ public class ModernClickGuiScreen extends Screen {
 
     private void drawWindow(DrawContext context, int mouseX, int mouseY) {
         float r = 14.0F;
+        ClickGui gui = this.gui();
+        boolean liquidGlass = gui != null && gui.liquidGlass.getValue();
         Render2DUtil.drawGlow(context.getMatrices(), this.winX - 6, this.winY - 6, this.winW + 12, this.winH + 12, new Color(0, 0, 0, 90).getRGB());
         Render2DUtil.drawRoundedRect(context.getMatrices(), this.winX, this.winY, this.winW, this.winH, r, C_WINDOW);
         Render2DUtil.drawRoundedStroke(context.getMatrices(), this.winX, this.winY, this.winW, this.winH, r, C_BORDER, 40);
+        if (liquidGlass) {
+            Render2DUtil.drawRoundedStroke(context.getMatrices(), this.winX, this.winY, this.winW, this.winH, r,
+                    new Color(255, 255, 255, 42), 48);
+            Render2DUtil.drawLine(context.getMatrices(), this.winX + r, this.winY + 1.0F,
+                    this.winX + this.winW - r, this.winY + 1.0F, new Color(255, 255, 255, 52).getRGB());
+        }
 
         // 侧边栏
         Render2DUtil.drawRoundedRect(context.getMatrices(), this.winX + 1, this.winY + 1, this.sideW - 2, this.winH - 2, r - 1, C_SIDEBAR);
@@ -764,6 +788,7 @@ public class ModernClickGuiScreen extends Screen {
         if (this.listeningBind != null) {
             this.listeningBind.setValue(button == 0 ? -2 : -button - 2);
             this.listeningBind = null;
+            this.suppressNextChar = false;
             Item.sound();
             return true;
         }
@@ -1034,6 +1059,10 @@ public class ModernClickGuiScreen extends Screen {
                 this.listeningBind.setValue(-1);
             } else {
                 this.listeningBind.setValue(keyCode);
+                // 可打印字符会在 keyPressed 后继续触发 charTyped，需要吞掉这一次事件
+                if (keyCode >= GLFW.GLFW_KEY_SPACE && keyCode <= GLFW.GLFW_KEY_GRAVE_ACCENT) {
+                    this.suppressNextChar = true;
+                }
             }
             this.listeningBind = null;
             Item.sound();
@@ -1083,6 +1112,10 @@ public class ModernClickGuiScreen extends Screen {
     @Override
     public boolean charTyped(char chr, int modifiers) {
         if (Character.isISOControl(chr)) {
+            return true;
+        }
+        if (this.suppressNextChar) {
+            this.suppressNextChar = false;
             return true;
         }
         if (this.editingSetting != null) {

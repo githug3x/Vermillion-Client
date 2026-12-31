@@ -126,9 +126,9 @@ extends ClientCommonNetworkHandler {
             Vermillion.COMMAND.command(message.split(" "));
             ci.cancel();
         } else {
-            if (dev.speedom.vermillion.mod.modules.impl.misc.ChatAppend.INSTANCE != null
-                    && dev.speedom.vermillion.mod.modules.impl.misc.ChatAppend.INSTANCE.isOn()) {
-                message = dev.speedom.vermillion.mod.modules.impl.misc.ChatAppend.INSTANCE.modifyMessage(message);
+            if (dev.speedom.vermillion.mod.modules.impl.misc.ChatModifier.INSTANCE != null
+                    && dev.speedom.vermillion.mod.modules.impl.misc.ChatModifier.INSTANCE.isOn()) {
+                message = dev.speedom.vermillion.mod.modules.impl.misc.ChatModifier.INSTANCE.modifyMessage(message);
             }
             SendMessageEvent event = SendMessageEvent.get(message);
             Vermillion.EVENT_BUS.post(event);

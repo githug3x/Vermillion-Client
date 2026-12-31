@@ -9,7 +9,8 @@ Vermillion 是一个面向 **2b2t.xin** 服务器的开源公益客户端，基�
 
 - 官网：<https://vermillion-client.pages.dev>
 - 源码仓库：<https://github.com/githug3x/Vermillion-Client>
-- 最新版本：<https://github.com/githug3x/Vermillion-Client/releases/tag/1.0FINAL>
+- 最新版本：<https://github.com/githug3x/Vermillion-Client/releases/tag/1.1>
+- 交流 QQ 群：**1139753245**
 
 ---
 
@@ -116,9 +117,11 @@ MaceAura 的增强版本，提供更丰富的攻击模式与更细的目标控�
 
 ### 下载
 
-前往 [Releases](https://github.com/githug3x/Vermillion-Client/releases/tag/1.0FINAL) 下载最新构建：
+前往 [Releases](https://github.com/githug3x/Vermillion-Client/releases/tag/1.1) 下载最新构建：
 
-- `vermillion-1.0.jar`
+- `vermillion-1.1.jar`
+
+官网同时提供由 gh-proxy.com 提供的多个 GitHub 加速镜像下载入口：<https://vermillion-client.pages.dev/#download>
 
 ### 环境要求
 
@@ -130,7 +133,7 @@ MaceAura 的增强版本，提供更丰富的攻击模式与更细的目标控�
 ### 安装步骤
 
 1. 安装 Fabric Loader 与 Fabric API。
-2. 将 `vermillion-1.0.jar` 放入 `.minecraft/mods/` 目录。
+2. 将 `vermillion-1.1.jar` 放入 `.minecraft/mods/` 目录。
 3. 启动 Minecraft 1.21.1 Fabric 配置。
 4. 进入游戏后按 **右 Shift** 打开 ClickGUI。
 
@@ -160,7 +163,7 @@ gradlew.bat build
 ./gradlew build
 ```
 
-构建产物输出至 `build/libs/vermillion-1.0.jar`。
+构建产物输出至 `build/libs/vermillion-1.1.jar`。
 
 > 项目依赖已随仓库提供于 `lib/` 目录；首次构建需要 Gradle 下载 Fabric Loom 与 Minecraft 映射依赖，请保持网络可用。
 
@@ -193,25 +196,10 @@ Vermillion-Client/
 在 ClickGUI 中开启 `ClientSetting → Misc → Chinese`。
 
 **Q：如何反馈 Bug 或建议？**
-请在 [Issues](https://github.com/githug3x/Vermillion-Client/issues) 提交，并附上游戏日志与复现步骤。
+请在 [Issues](https://github.com/githug3x/Vermillion-Client/issues) 提交，并附上游戏日志与复现步骤。也欢迎加入官方交流 QQ 群：**1139753245**。
 
 **Q：客户端是否收费？**
 不收费。Vermillion 是公益性质客户端，无任何付费功能与后门。
-
----
-
-## 版本说明
-
-### 1.0FINAL
-
-首个正式稳定版本，面向 2b2t.xin 服务器发布。
-
-- 完成模块标识与中文汉化整理，统一中文显示名称
-- 优化 ElytraFly 鞘翅飞行与反检测逻辑
-- 完善 AutoSupplyPlus 自动补给与物资配额
-- 集成 FlatGroundMace、GroundMace、MaceAura、MaceAura+、SpearHunter 等核心战斗模块
-- 清理历史冗余代码与无效引用，提升构建稳定性
-- 完全免费、无付费功能、无后门
 
 ---
 
@@ -230,3 +218,52 @@ Vermillion-Client/
 ## License
 
 [MITNC](LICENSE)
+
+---
+
+## 更新日志
+
+> 按时间倒序排列。本更新日志与官方网站更新日志页保持同步。
+
+### 1.1
+
+> 发布日期：2026-12-31
+
+正式稳定版本，重点更新 ClickGUI 视觉与交互体验，并完善模块汉化与稳定性。
+
+**功能新增**
+- 新增 `ChatModifier` 聊天修改模块（Misc）：支持自定义聊天前缀（默认 `>`）、自定义聊天后缀（默认 `|Vermillion`）与随机字符后缀开关；完全移除旧的 `ChatAppend` 模块及相关代码。
+- ClickGUI 新增仿 iPhone 液体玻璃效果：真实高斯模糊、边缘折射、饱和度增强与高光边缘，支持 `LiquidGlass` 独立开关（默认开启）、`GlassOpacity` 全局透明度与 `Radius` 模糊半径。
+- `DynamicIsland` 灵动岛同步接入统一液体玻璃效果与高光描边。
+- 新增 Vermillion 品牌 Logo：窗口/任务栏图标、主菜单品牌展示与 Fabric 模组图标。
+- 补充模块汉化：`ChestPeek` 箱子窥视、`SpearFix` 长矛修复、`HudEditor` HUD编辑器、`PlayerModel` 玩家模型、`Packets` 包HUD、`HoverSound` 悬停音效。
+- 新增官方交流 QQ 群：**1139753245**。
+
+**问题修复**
+- 修复 Modern Style ClickGUI 在绑定模块按键时误触发搜索框输入的问题。
+- 修复 Dark ClickGUI 关闭自定义字体后字号不随 ClickGUI 大小同步的问题。
+- 修复模块名超出按钮边框的问题：当任一模块名无法完整显示时，统一缩小全部模块名字号，保证字号一致且完整显示。
+- 修正中文名称：`长矛高挑跳` → `长矛高跳`、`水晶速爆` → `光速水晶`、`棒槌特效` → `重锤特效`、`长矛强追踪` → `长矛狩猎`。
+
+**结构调整**
+- `Debug` 模块移至 `Client` 分类。
+- `AutoPVPBot` 模块移至 `Combat` 分类。
+- 模块标识规范化：`VoidMaceAlt` → `VoidMace`、`MaceAuraAlt` → `MaceAura+`，并保留旧配置键自动迁移。
+
+**兼容性说明**
+- 环境要求不变：Minecraft 1.21.1、Fabric Loader ≥ 0.15.0、Java 21、Fabric API。
+- 兼容 1.0FINAL 配置，旧配置键会在加载时自动迁移；升级前建议备份 `.minecraft/vermillion/options.txt`。
+- 完全免费、无付费功能、无后门，继续面向 2b2t.xin 玩家公益开放。
+
+### 1.0FINAL
+
+> 发布日期：2026-12-27
+
+首个正式稳定版本，面向 2b2t.xin 服务器发布。
+
+- 完成模块标识与中文汉化整理，统一中文显示名称
+- 优化 ElytraFly 鞘翅飞行与反检测逻辑
+- 完善 AutoSupplyPlus 自动补给与物资配额
+- 集成 FlatGroundMace、GroundMace、MaceAura、MaceAura+、SpearHunter 等核心战斗模块
+- 清理历史冗余代码与无效引用，提升构建稳定性
+- 完全免费、无付费功能、无后门

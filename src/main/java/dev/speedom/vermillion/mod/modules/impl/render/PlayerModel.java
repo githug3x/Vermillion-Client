@@ -18,6 +18,7 @@ public class PlayerModel extends Module {
 
    public PlayerModel() {
       super("PlayerModel", Module.Category.Client);
+      this.setChinese("玩家模型");
       INSTANCE = this;
    }
 

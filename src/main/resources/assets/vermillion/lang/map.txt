@@ -2043,7 +2043,10 @@ KillEffect	击杀效果
 Friend	好友
 FakePlayer	假人
 ExtraTab	列表无上限
-ChatAppend	消息后缀
+ChatModifier	聊天修改
+RandomSuffix	随机后缀
+LiquidGlass	液体玻璃
+GlassOpacity	玻璃透明度
 Spammer	自动刷屏
 Tips	提示
 AutoReconnect	自动重连
@@ -2229,7 +2232,9 @@ StopOnTarget	目标停止
 Delay2	延迟
 MineSpeed	挖掘速度
 PlayerModel	玩家模型
-ChestPeek	箱子预览
+HudEditor	HUD编辑器
+HoverSound	悬停音效
+ChestPeek	箱子窥视
 TwoDESP	2D透视
 Opacity	透明度
 ItemCount	物品计数
@@ -2239,7 +2244,7 @@ BreakSwing	破坏挥手
 PlaceSwing	放置挥手
 ONE_EIGHT	1.8
 ONE_TWELVE	1.12
-Packets	包数
+Packets	包HUD
 Restore	还原
 Wait	等待
 Hp	血量

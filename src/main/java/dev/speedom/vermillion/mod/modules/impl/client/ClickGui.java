@@ -55,8 +55,9 @@ public class ClickGui
     public final BooleanSetting fade = this.add(new BooleanSetting("Fade", true).setParent());
     public final SliderSetting length = this.add(new SliderSetting("Length", 250, 0, 1000, this.fade::isOpen));
     public final EnumSetting<Easing> easing = this.add(new EnumSetting<Easing>("Easing", Easing.Expo, this.fade::isOpen));
-    public final BooleanSetting blur = this.add(new BooleanSetting("Blur", false).setParent());
-    public final SliderSetting radius = this.add(new SliderSetting("Radius", 10.0, 0.0, 100.0, this.blur::isOpen));
+    public final BooleanSetting liquidGlass = this.add(new BooleanSetting("LiquidGlass", true).setChinese("液体玻璃").setParent());
+    public final SliderSetting glassOpacity = this.add(new SliderSetting("GlassOpacity", 120.0, 0.0, 255.0, 1.0, this.liquidGlass::isOpen).setChinese("玻璃透明度"));
+    public final SliderSetting radius = this.add(new SliderSetting("Radius", 10.0, 0.0, 100.0, 1.0, this.liquidGlass::isOpen).setChinese("模糊半径"));
     public final BooleanSetting elements = this.add(new BooleanSetting("Elements", false).setParent().injectTask(this::keyCodec));
     public final BooleanSetting line = this.add(new BooleanSetting("Line", true, this.elements::isOpen));
     public final ColorSetting gear = this.add(new ColorSetting("Gear", -1, this.elements::isOpen).injectBoolean(false));

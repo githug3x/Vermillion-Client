@@ -100,7 +100,13 @@ extends Button {
         } else if (hovered) {
             Render2DUtil.drawRectWithOutline(context.getMatrices(), this.x - 0.5f, this.y - 0.5f, (float)this.width + 1.0f, (float)this.height + 1.0f, new Color(0, 0, 0, 0), new Color(accent.getRed(), accent.getGreen(), accent.getBlue(), 160));
         }
-        this.drawScaledString(this.module.getDisplayName(), (double)(this.x + 2.3f), (double)(this.y - 2.0f - (float)ClickGuiScreen.getInstance().getTextOffset()), this.getState() ? enableTextColor : defaultTextColor, 1.25F);
+        String displayName = this.module.getDisplayName();
+        float baseScale = 1.25f;
+        float nameScale = resolveNameScale(this.width);
+        float centerOffset = (baseScale - nameScale) * 4.0f;
+        this.drawScaledString(displayName, (double)(this.x + 2.3f),
+                (double)(this.y - 2.0f - (float)ClickGuiScreen.getInstance().getTextOffset() + centerOffset),
+                this.getState() ? enableTextColor : defaultTextColor, nameScale);
         if (ClickGui.getInstance().gear.booleanValue) {
             this.drawString(this.subOpen ? "-" : "+", (double)(this.x + (float)this.width - 8.0f), (double)(this.y - 1.7f - (float)ClickGuiScreen.getInstance().getTextOffset()), ClickGui.getInstance().gear.getValue().getRGB());
         }
@@ -187,6 +193,37 @@ extends Button {
             return height + 2;
         }
         return super.getHeight();
+    }
+
+    private static String nameScaleCacheKey = "";
+    private static float cachedNameScale = 1.25f;
+
+    /**
+     * 按全部已注册模块名的最长宽度统一计算缩放：
+     * 只要有一个模块名放不下，就整体缩小所有模块名，保证字号一致且完整显示。
+     */
+    private static float resolveNameScale(int buttonWidth) {
+        ClickGui gui = ClickGui.getInstance();
+        boolean gear = gui.gear.booleanValue;
+        boolean chinese = dev.speedom.vermillion.mod.modules.impl.client.ClientSetting.INSTANCE != null
+                && dev.speedom.vermillion.mod.modules.impl.client.ClientSetting.INSTANCE.chinese != null
+                && dev.speedom.vermillion.mod.modules.impl.client.ClientSetting.INSTANCE.chinese.getValue();
+        int moduleCount = dev.speedom.vermillion.Vermillion.MODULE == null ? 0
+                : dev.speedom.vermillion.Vermillion.MODULE.getModules().size();
+        String key = buttonWidth + "|" + gui.font.getValue() + "|" + gear + "|" + chinese + "|" + moduleCount;
+        if (!key.equals(nameScaleCacheKey)) {
+            float maxUnscaledWidth = 1.0f;
+            if (dev.speedom.vermillion.Vermillion.MODULE != null) {
+                for (Module module : dev.speedom.vermillion.Vermillion.MODULE.getModules()) {
+                    maxUnscaledWidth = Math.max(maxUnscaledWidth,
+                            (float)Item.getRawTextWidth(module.getDisplayName()));
+                }
+            }
+            float availableWidth = Math.max(8.0f, (float)buttonWidth - 5.0f - (gear ? 10.0f : 0.0f));
+            cachedNameScale = Math.min(1.25f, availableWidth / maxUnscaledWidth);
+            nameScaleCacheKey = key;
+        }
+        return cachedNameScale;
     }
 
     public Module getModule() {

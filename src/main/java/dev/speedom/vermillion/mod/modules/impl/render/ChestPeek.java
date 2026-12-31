@@ -50,6 +50,7 @@ public class ChestPeek extends Module implements Wrapper {
 
    public ChestPeek() {
       super("ChestPeek", Module.Category.Render);
+      this.setChinese("箱子窥视");
    }
 
    @Override

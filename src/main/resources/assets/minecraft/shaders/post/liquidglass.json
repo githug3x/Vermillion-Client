@@ -1,0 +1,24 @@
+{
+  "targets": [
+    "swap"
+  ],
+  "passes": [
+    {
+      "name": "liquidglass",
+      "intarget": "minecraft:main",
+      "outtarget": "swap",
+      "uniforms": [
+        { "name": "Radius", "values": [ 10.0 ] },
+        { "name": "BlurXY", "values": [ 0.0, 0.0 ] },
+        { "name": "BlurCoord", "values": [ 1.0, 1.0 ] },
+        { "name": "CornerRadius", "values": [ 0.0 ] },
+        { "name": "Opacity", "values": [ 1.0 ] }
+      ]
+    },
+    {
+      "name": "blit",
+      "intarget": "swap",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

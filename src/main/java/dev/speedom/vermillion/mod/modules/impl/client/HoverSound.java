@@ -29,6 +29,7 @@ public class HoverSound extends Module {
 
    public HoverSound() {
       super("HoverSound", Module.Category.Client);
+      this.setChinese("悬停音效");
       INSTANCE = this;
    }
 

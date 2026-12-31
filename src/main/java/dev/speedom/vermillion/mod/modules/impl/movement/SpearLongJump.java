@@ -29,7 +29,7 @@ public class SpearLongJump extends Module {
 
    public SpearLongJump() {
       super("SpearLongJump", Module.Category.Spear);
-      this.setChinese("长矛高挑跳");
+      this.setChinese("长矛高跳");
       INSTANCE = this;
    }
 

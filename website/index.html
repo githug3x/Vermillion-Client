@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Vermillion — 专为 2b2t.xin 打造的 Minecraft 1.21.1 Fabric 公益客户端。完全免费、无付费功能、无后门，内置 ElytraFly、AutoSupplyPlus、FlatGroundMace、MaceAura+、SpearHunter 等核心模块。">
+  <meta name="description" content="Vermillion — 专为 2b2t.xin 打造的 Minecraft 1.21.1 Fabric 公益客户端。完全免费、无付费功能、无后门，内置 200+ 功能模块，支持中文界面与液体玻璃 ClickGUI。">
   <meta name="theme-color" content="#0b0b11">
   <title>Vermillion Client — 2b2t.xin 公益免费客户端</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="Vermillion 首页">
-        <span class="brand-mark" aria-hidden="true">V</span>
+        <img class="brand-mark" src="assets/logo.png" alt="Vermillion Logo" width="32" height="32">
         <span class="brand-text">Vermillion<span class="brand-dot">.</span></span>
       </a>
 
@@ -24,10 +25,10 @@
       <nav class="site-nav" id="siteNav" aria-label="主导航">
         <a href="#home">首页</a>
         <a href="#promise">公益承诺</a>
-        <a href="#features">核心功能</a>
         <a href="#download">下载</a>
         <a href="#usage">使用说明</a>
         <a href="#faq">常见问题</a>
+        <a href="changelog.html">更新日志</a>
         <a class="nav-github" href="https://github.com/githug3x/Vermillion-Client" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
           GitHub
@@ -53,12 +54,12 @@
           <h1>Vermillion<span class="accent"> Client</span></h1>
           <p class="hero-desc">
             面向 Minecraft 1.21.1 Fabric 的开源公益客户端。完全免费、无付费功能、无后门，
-            针对 2b2t.xin 深度调校，内置鞘翅飞行、自动秒补、重锤与长矛系列核心模块。
+            针对 2b2t.xin 深度调校，内置 200+ 功能模块，支持完整中文界面与液体玻璃 ClickGUI。
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/githug3x/Vermillion-Client/releases/download/1.0FINAL/vermillion-1.0.jar" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://github.com/githug3x/Vermillion-Client/releases/download/1.1/vermillion-1.1.jar" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3v11.2l3.6-3.6L17 12l-5 5-5-5 1.4-1.4L12 14.2V3h0Zm-7 16h14v2H5v-2Z"/></svg>
-              下载 1.0FINAL
+              下载 1.1
             </a>
             <a class="btn btn-ghost" href="https://github.com/githug3x/Vermillion-Client" target="_blank" rel="noopener noreferrer">
               查看源码
@@ -75,16 +76,16 @@
         <div class="hero-panel reveal" aria-hidden="true">
           <div class="panel-top">
             <span class="panel-dots"><i></i><i></i><i></i></span>
-            <span class="panel-title">Vermillion · Modules</span>
-            <span class="panel-badge">1.0FINAL</span>
+            <span class="panel-title">Vermillion · Client</span>
+            <span class="panel-badge">1.1</span>
           </div>
           <div class="panel-body">
-            <div class="panel-row"><span>ElytraFly</span><span class="tag on">ON</span></div>
-            <div class="panel-row"><span>AutoSupplyPlus</span><span class="tag on">ON</span></div>
-            <div class="panel-row"><span>FlatGroundMace</span><span class="tag on">ON</span></div>
-            <div class="panel-row"><span>GroundMace</span><span class="tag">READY</span></div>
-            <div class="panel-row"><span>MaceAura+</span><span class="tag on">ON</span></div>
-            <div class="panel-row"><span>SpearHunter</span><span class="tag">READY</span></div>
+            <div class="panel-row"><span>200+ 功能模块</span><span class="tag on">READY</span></div>
+            <div class="panel-row"><span>完整中文界面</span><span class="tag on">ON</span></div>
+            <div class="panel-row"><span>液体玻璃 ClickGUI</span><span class="tag on">ON</span></div>
+            <div class="panel-row"><span>2b2t.xin 专项适配</span><span class="tag">READY</span></div>
+            <div class="panel-row"><span>开源可审计</span><span class="tag on">ON</span></div>
+            <div class="panel-row"><span>无付费 / 无后门</span><span class="tag">SAFE</span></div>
           </div>
           <div class="panel-foot">
             <span><b>209</b> 模块</span>
@@ -99,7 +100,7 @@
     <section class="stats-strip" aria-label="项目数据">
       <div class="container stats-grid">
         <div class="stat reveal"><strong>209</strong><span>已注册功能模块</span></div>
-        <div class="stat reveal"><strong>7</strong><span>核心深度调校模块</span></div>
+        <div class="stat reveal"><strong>1.21.1</strong><span>Minecraft 适配版本</span></div>
         <div class="stat reveal"><strong>100%</strong><span>永久免费开放</span></div>
         <div class="stat reveal"><strong>0</strong><span>付费功能与后门</span></div>
       </div>
@@ -138,168 +139,13 @@
       </div>
     </section>
 
-    <!-- Features -->
-    <section class="section section-alt" id="features">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="kicker">核心功能</span>
-          <h2>为 2b2t.xin 深度调校</h2>
-          <p>从高速机动到重锤爆发，再到长矛狩猎，每个核心模块都经过实战打磨。</p>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-card feature-wide reveal">
-            <div class="feature-head">
-              <div class="feature-icon">🪽</div>
-              <div>
-                <h3>ElytraFly <span>鞘翅飞行</span></h3>
-                <span class="feature-id">可绕过服务器速度限制</span>
-              </div>
-            </div>
-            <p class="feature-desc">针对 2b2t.xin 移动检测专项优化的鞘翅飞行模块，支持多种飞行模式与平滑速度控制，长途赶路与战斗脱离都游刃有余。</p>
-            <div class="feature-meta">
-              <span class="meta-label">使用场景</span>
-              <span>长途跑图 · 跨维度赶路 · 战斗脱离与重新定位</span>
-            </div>
-            <ul class="feature-list">
-              <li>Control / Boost / Bounce / Freeze / Rotation / Pitch / Armored 多模式</li>
-              <li>速度上限与 SpeedRamp 渐进加速，平滑运动避免顿挫</li>
-              <li>烟花自动加速、抗性适配、神龟速度、NCP 旋转控制</li>
-              <li>NoKinetic 消除鞘翅水平撞墙伤害，自动展开与落地防抖</li>
-            </ul>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-head">
-              <div class="feature-icon">📦</div>
-              <div>
-                <h3>AutoSupplyPlus <span>自动秒补</span></h3>
-                <span class="feature-id">战斗补给自动化</span>
-              </div>
-            </div>
-            <p class="feature-desc">自动放置并打开潜影盒、末影箱，按配额瞬间补齐战斗物资，让持久战不再为补给分心。</p>
-            <div class="feature-meta">
-              <span class="meta-label">使用场景</span>
-              <span>水晶 PVP 持久战 · 野外长时间作战</span>
-            </div>
-            <ul class="feature-list">
-              <li>自动放置/打开容器，智能补货与静默操作</li>
-              <li>水晶、经验瓶、图腾、金苹果、黑曜石等配额管理</li>
-              <li>Kit 模式一键补齐整套装备与药水</li>
-            </ul>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-head">
-              <div class="feature-icon">⚒️</div>
-              <div>
-                <h3>FlatGroundMace <span>平地锤+</span></h3>
-                <span class="feature-id">平地重锤爆发</span>
-              </div>
-            </div>
-            <p class="feature-desc">在平地模拟高空下坠循环，稳定触发重锤粉碎伤害，无需依赖天然高低差。</p>
-            <div class="feature-meta">
-              <span class="meta-label">使用场景</span>
-              <span>平地近身对抗 · 严格反作弊环境</span>
-            </div>
-            <ul class="feature-list">
-              <li>9 种模式适配不同反作弊环境</li>
-              <li>假高度、移动同步、攻击延迟可调</li>
-              <li>单 tick 内完成爆发循环，降低被拉回风险</li>
-            </ul>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-head">
-              <div class="feature-icon">🎯</div>
-              <div>
-                <h3>GroundMace <span>落地锤</span></h3>
-                <span class="feature-id">地面重锤协同</span>
-              </div>
-            </div>
-            <p class="feature-desc">自动处理落地瞬间的攻击时机与状态协同，与 NoFall、Criticals 无缝配合。</p>
-            <div class="feature-meta">
-              <span class="meta-label">使用场景</span>
-              <span>地面重锤 PVP · 落地补刀</span>
-            </div>
-            <ul class="feature-list">
-              <li>自动规避 NoFall / Criticals 冲突，伤害不被吞</li>
-              <li>OnlyGround 落地判定与 NoCrystal 水晶保护</li>
-              <li>高度、步长、攻击时机与 Surround 协同</li>
-            </ul>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-head">
-              <div class="feature-icon">🔨</div>
-              <div>
-                <h3>MaceAura <span>重锤光环</span></h3>
-                <span class="feature-id">自动重锤输出</span>
-              </div>
-            </div>
-            <p class="feature-desc">自动锁定周围目标并执行重锤攻击，支持范围、距离、冷却与多种条件过滤。</p>
-            <div class="feature-meta">
-              <span class="meta-label">使用场景</span>
-              <span>多人混战 · 重锤近战自动输出</span>
-            </div>
-            <ul class="feature-list">
-              <li>目标范围 / 攻击范围 / 触发距离独立可调</li>
-              <li>SpoofHeight 假高度、拉回距离、冷却刻数控制</li>
-              <li>仅重锤、静默切换、仅下落/仅空中过滤</li>
-            </ul>
-          </article>
-
-          <article class="feature-card feature-accent reveal">
-            <div class="feature-head">
-              <div class="feature-icon">⚡</div>
-              <div>
-                <h3>MaceAura+ <span>重锤光环+</span></h3>
-                <span class="feature-id">增强版重锤光环</span>
-              </div>
-            </div>
-            <p class="feature-desc">提供五种攻击模式与更细的目标控制，内置针对 2b2t.xin 的 Xin 模式循环。</p>
-            <div class="feature-meta">
-              <span class="meta-label">使用场景</span>
-              <span>高强度重锤对抗 · 多目标快速切换</span>
-            </div>
-            <ul class="feature-list">
-              <li>Normal / Mace / Elytra / GroundSpoof / Xin 五模式</li>
-              <li>Xin 模式：虚假坠落 + setback 后合法跳跃升空循环</li>
-              <li>距离/角度/血量优先级，自动切换与伤害覆盖位移</li>
-            </ul>
-          </article>
-
-          <article class="feature-card feature-wide reveal">
-            <div class="feature-head">
-              <div class="feature-icon">🔱</div>
-              <div>
-                <h3>SpearHunter <span>长矛狩猎</span></h3>
-                <span class="feature-id">自动追踪与长矛突刺</span>
-              </div>
-            </div>
-            <p class="feature-desc">锁定指定玩家或范围内的目标，自动保持理想交战距离并执行长矛突刺，支持避障与轨迹预判。</p>
-            <div class="feature-meta">
-              <span class="meta-label">使用场景</span>
-              <span>远距离锁定 · 长矛追杀 · 自动保持交战距离</span>
-            </div>
-            <ul class="feature-list">
-              <li>按玩家名或追踪范围锁定目标，追踪距离最高 256 格</li>
-              <li>跟随距离、前后距离、最小高度、转向速度独立可调</li>
-              <li>渐进加速、避障检测、轨迹预判（Predict）</li>
-              <li>击杀模式：自动长矛、长按时间、松开间隔可调</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- Download -->
     <section class="section" id="download">
       <div class="container">
         <div class="section-head reveal">
           <span class="kicker">下载</span>
-          <h2>获取 Vermillion 1.0FINAL</h2>
-          <p>首个正式稳定版本，推荐所有 2b2t.xin 玩家使用。</p>
+          <h2>获取 Vermillion 1.1</h2>
+          <p>正式稳定版本，推荐所有 2b2t.xin 玩家使用。支持官方 GitHub 与 gh-proxy.com 多节点加速下载。</p>
         </div>
 
         <div class="download-grid">
@@ -307,22 +153,36 @@
             <div class="download-card-top">
               <div>
                 <span class="version-tag">正式稳定版</span>
-                <h3>Vermillion 1.0FINAL</h3>
-                <p class="download-file">vermillion-1.0.jar · 约 25.5 MB</p>
+                <h3>Vermillion 1.1</h3>
+                <p class="download-file">vermillion-1.1.jar · 约 25.6 MB</p>
               </div>
-              <div class="download-logo" aria-hidden="true">V</div>
+              <img class="download-logo" src="assets/logo.png" alt="Vermillion Logo" width="64" height="64">
             </div>
-            <a class="btn btn-primary btn-block" href="https://github.com/githug3x/Vermillion-Client/releases/download/1.0FINAL/vermillion-1.0.jar" target="_blank" rel="noopener noreferrer">
-              立即下载客户端
+            <a class="btn btn-primary btn-block" href="https://github.com/githug3x/Vermillion-Client/releases/download/1.1/vermillion-1.1.jar" target="_blank" rel="noopener noreferrer">
+              立即下载客户端（GitHub 官方）
             </a>
             <div class="hash-box">
               <span class="hash-label">SHA-256</span>
-              <code id="shaHash">CCF27B62078B738EC2E7F17C92BB5F0585FF679E6EEC2E7795188A68AF0B9DB3</code>
+              <code id="shaHash">D6553E0B2015AB95DBC97AB13AD1E6AD0936E3F518E6DC078425FA134BA1E89B</code>
               <button class="copy-btn" id="copyHash" type="button">复制</button>
             </div>
+
+            <div class="mirror-box">
+              <div class="mirror-title">镜像下载（gh-proxy.com 多节点加速）</div>
+              <div class="mirror-grid">
+                <a class="mirror-link" href="https://gh-proxy.com/https://github.com/githug3x/Vermillion-Client/releases/download/1.1/vermillion-1.1.jar" target="_blank" rel="noopener noreferrer">gh-proxy.com 主节点</a>
+                <a class="mirror-link" href="https://gh-proxy.org/https://github.com/githug3x/Vermillion-Client/releases/download/1.1/vermillion-1.1.jar" target="_blank" rel="noopener noreferrer">gh-proxy.org 备用节点</a>
+                <a class="mirror-link" href="https://hk.gh-proxy.org/https://github.com/githug3x/Vermillion-Client/releases/download/1.1/vermillion-1.1.jar" target="_blank" rel="noopener noreferrer">hk.gh-proxy.org 香港节点</a>
+                <a class="mirror-link" href="https://cdn.gh-proxy.org/https://github.com/githug3x/Vermillion-Client/releases/download/1.1/vermillion-1.1.jar" target="_blank" rel="noopener noreferrer">cdn.gh-proxy.org Fastly 节点</a>
+                <a class="mirror-link" href="https://edgeone.gh-proxy.org/https://github.com/githug3x/Vermillion-Client/releases/download/1.1/vermillion-1.1.jar" target="_blank" rel="noopener noreferrer">edgeone.gh-proxy.org EdgeOne 节点</a>
+              </div>
+              <p class="mirror-note">以上为 gh-proxy.com 提供的公益加速节点。若某一节点繁忙，请直接切换其他镜像；文件内容与官方 Release 完全一致。</p>
+            </div>
+
             <div class="download-links">
-              <a href="https://github.com/githug3x/Vermillion-Client/releases/tag/1.0FINAL" target="_blank" rel="noopener noreferrer">查看 Release 说明</a>
+              <a href="https://github.com/githug3x/Vermillion-Client/releases/tag/1.1" target="_blank" rel="noopener noreferrer">查看 Release 说明</a>
               <a href="https://github.com/githug3x/Vermillion-Client" target="_blank" rel="noopener noreferrer">GitHub 源码仓库</a>
+              <a href="changelog.html">查看更新日志</a>
             </div>
           </div>
 
@@ -335,7 +195,7 @@
               </li>
               <li>
                 <span class="step-num">2</span>
-                <div><strong>放入 mods</strong><p>将下载的 <code>vermillion-1.0.jar</code> 放入 <code>.minecraft/mods/</code>。</p></div>
+                <div><strong>放入 mods</strong><p>将下载的 <code>vermillion-1.1.jar</code> 放入 <code>.minecraft/mods/</code>。</p></div>
               </li>
               <li>
                 <span class="step-num">3</span>
@@ -351,6 +211,10 @@
               <span>Fabric Loader ≥ 0.15.0</span>
               <span>Java 21</span>
               <span>Fabric API</span>
+            </div>
+            <div class="install-qq">
+              <span>官方交流 QQ 群</span>
+              <strong>1139753245</strong>
             </div>
           </div>
         </div>
@@ -410,6 +274,10 @@
             <p>是的。Vermillion 是公益性质客户端，所有功能永久免费，不设付费功能、不卖 Key，也不包含任何后门。</p>
           </details>
           <details class="faq-item reveal">
+            <summary>如何联系官方或加入玩家交流群？</summary>
+            <p>欢迎加入 Vermillion 官方交流 QQ 群：<strong>1139753245</strong>，获取更新通知与使用交流。</p>
+          </details>
+          <details class="faq-item reveal">
             <summary>启动时提示缺少依赖怎么办？</summary>
             <p>请确认已安装 Fabric API，并使用 Java 21 启动 Minecraft 1.21.1 Fabric 配置。</p>
           </details>
@@ -423,7 +291,7 @@
           </details>
           <details class="faq-item reveal">
             <summary>可以从源码自行构建吗？</summary>
-            <p>可以。克隆仓库后运行 <code>gradlew build</code>，构建产物位于 <code>build/libs/vermillion-1.0.jar</code>。</p>
+            <p>可以。克隆仓库后运行 <code>gradlew build</code>，构建产物位于 <code>build/libs/vermillion-1.1.jar</code>。</p>
           </details>
         </div>
       </div>
@@ -434,17 +302,20 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <a class="brand" href="#home">
-          <span class="brand-mark" aria-hidden="true">V</span>
+          <img class="brand-mark" src="assets/logo.png" alt="Vermillion Logo" width="32" height="32">
           <span class="brand-text">Vermillion<span class="brand-dot">.</span></span>
         </a>
         <p>专为 2b2t.xin 打造的公益免费 Minecraft 1.21.1 Fabric 客户端。</p>
+        <div class="footer-qq">官方 QQ 群：<strong>1139753245</strong></div>
       </div>
       <div class="footer-links">
-        <a href="#features">核心功能</a>
+        <a href="#promise">公益承诺</a>
         <a href="#download">下载</a>
         <a href="#usage">使用说明</a>
+        <a href="#faq">常见问题</a>
+        <a href="changelog.html">更新日志</a>
         <a href="https://github.com/githug3x/Vermillion-Client" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/githug3x/Vermillion-Client/releases/tag/1.0FINAL" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/githug3x/Vermillion-Client/releases/tag/1.1" target="_blank" rel="noopener noreferrer">Releases</a>
       </div>
     </div>
     <div class="container footer-bottom">

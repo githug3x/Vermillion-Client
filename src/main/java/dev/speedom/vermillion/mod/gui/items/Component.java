@@ -62,14 +62,19 @@ extends Mod {
         this.drag(mouseX, mouseY);
         float totalItemHeight = this.open ? this.getTotalItemHeight() - 2.0f : 0.0f;
         this.drawnTotalItemHeight = this.open ? totalItemHeight : 0.0f;
+        boolean liquidGlass = ClickGui.getInstance().liquidGlass.getValue();
         Color topColor = ColorUtil.injectAlpha(ClickGui.getInstance().color.getValue(), ClickGui.getInstance().topAlpha.getValueInt());
-        float r = ClickGui.getInstance().smooth.getValue() ? ClickGui.getInstance().mainDegree.getValueFloat() : 0.0f;
+        float r = ClickGui.getInstance().smooth.getValue() ? ClickGui.getInstance().mainDegree.getValueFloat()
+                : (liquidGlass ? 10.0f : 0.0f);
         if (r > 0.0f) {
             Render2DUtil.drawRoundedRect(context.getMatrices(), this.x, this.y, this.width, (float)this.height - 5.0f, r, topColor);
             Render2DUtil.drawRoundedStroke(context.getMatrices(), this.x, this.y, this.width, (float)this.height - 5.0f, r, new Color(ClickGui.getInstance().hoverColor.getValue().getRGB()), 48);
         } else {
             Render2DUtil.drawRect(context.getMatrices(), this.x, this.y, this.width, (float)this.height - 5.0f, topColor);
             Render2DUtil.drawRectWithOutline(context.getMatrices(), this.x, this.y, this.width, (float)this.height - 5.0f, new Color(0, 0, 0, 0), new Color(ClickGui.getInstance().hoverColor.getValue().getRGB()));
+        }
+        if (liquidGlass) {
+            this.drawGlassSheen(this.x, this.y, this.width, (float)this.height - 5.0f, r);
         }
         if (this.open) {
             if (ClickGui.getInstance().backGround.booleanValue) {
@@ -81,6 +86,9 @@ extends Mod {
                 } else {
                     Render2DUtil.drawRect(context.getMatrices(), this.x, (float)this.y + (float)this.height - 5.0f, this.width, bgHeight, bgColor);
                     Render2DUtil.drawRectWithOutline(context.getMatrices(), this.x, (float)this.y + (float)this.height - 5.0f, this.width, bgHeight, new Color(0, 0, 0, 0), new Color(ClickGui.getInstance().hoverColor.getValue().getRGB()));
+                }
+                if (liquidGlass) {
+                    this.drawGlassSheen(this.x, (float)this.y + (float)this.height - 5.0f, this.width, bgHeight, r);
                 }
             }
             if (ClickGui.getInstance().line.getValue()) {
@@ -246,6 +254,30 @@ extends Mod {
         return height;
     }
 
+    /** 仿 iPhone 液体玻璃高光、顶部反射与边缘描边。 */
+    private void drawGlassSheen(float x, float y, float width, float height, float radius) {
+        if (width < 4.0f || height < 4.0f) {
+            return;
+        }
+        float inset = radius > 0.0f ? radius : 1.0f;
+        float glossHeight = Math.min(height * 0.45f, 16.0f);
+        if (glossHeight > 1.0f) {
+            Render2DUtil.verticalGradient(this.context.getMatrices(), x + inset, y + 1.0f,
+                    x + width - inset, y + 1.0f + glossHeight,
+                    new Color(255, 255, 255, 58), new Color(255, 255, 255, 0));
+        }
+        if (radius > 0.0f) {
+            Render2DUtil.drawRoundedStroke(this.context.getMatrices(), x, y, width, height, radius,
+                    new Color(255, 255, 255, 54), 48);
+        } else {
+            Render2DUtil.drawLine(this.context.getMatrices(), x + 1.0f, y + 0.5f,
+                    x + width - 1.0f, y + 0.5f, new Color(255, 255, 255, 62).getRGB());
+        }
+        float lineInset = Math.min(width * 0.25f, radius * 0.6f + 1.0f);
+        Render2DUtil.drawLine(this.context.getMatrices(), x + lineInset, y + height - 1.0f,
+                x + width - lineInset, y + height - 1.0f, new Color(176, 218, 255, 30).getRGB());
+    }
+
     protected void drawString(String text, double x, double y, Color color) {
         this.drawString(text, x, y, color.hashCode());
     }
@@ -254,7 +286,16 @@ extends Mod {
         if (ClickGui.getInstance().font.getValue()) {
             FontManager.ui.drawString(this.context.getMatrices(), text, (double)((int)x), (double)((int)y), color, ClickGui.getInstance().shadow.getValue());
         } else {
-            this.context.drawText(Component.mc.textRenderer, text, (int)x, (int)y, color, ClickGui.getInstance().shadow.getValue());
+            float scale = Item.getVanillaFontScale();
+            if (Math.abs(scale - 1.0f) > 0.001f) {
+                this.context.getMatrices().push();
+                this.context.getMatrices().translate(x, y, 0.0);
+                this.context.getMatrices().scale(scale, scale, 1.0f);
+                this.context.drawText(Component.mc.textRenderer, text, 0, 0, color, ClickGui.getInstance().shadow.getValue());
+                this.context.getMatrices().pop();
+            } else {
+                this.context.drawText(Component.mc.textRenderer, text, (int)x, (int)y, color, ClickGui.getInstance().shadow.getValue());
+            }
         }
     }
 }

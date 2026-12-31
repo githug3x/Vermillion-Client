@@ -10,6 +10,7 @@ public class HudEditor extends Module {
 
    public HudEditor() {
       super("HudEditor", "HudEditor", Module.Category.Client);
+      this.setChinese("HUD编辑器");
       INSTANCE = this;
    }
 

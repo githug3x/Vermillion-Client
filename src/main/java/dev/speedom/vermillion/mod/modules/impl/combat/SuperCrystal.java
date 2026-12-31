@@ -130,7 +130,7 @@ public class SuperCrystal extends Module {
         this.rotationTimer = new Timer();
         this.placeTickCount = 0;
         this.damageFormat = new DecimalFormat("0.0");
-        this.setChinese("水晶速爆");
+        this.setChinese("光速水晶");
         INSTANCE = this;
         Vermillion.EVENT_BUS.subscribe(new FastRender());
     }

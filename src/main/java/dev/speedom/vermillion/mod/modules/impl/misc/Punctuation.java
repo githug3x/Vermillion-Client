@@ -112,13 +112,13 @@ public class Punctuation extends Module {
         );
 
         if (encryptedMessage != null) {
-            // ========== 新增：通知 ChatAppend 跳过本条消息 ==========
-            ChatAppend.ignoreNextMessage = true;
+            // ========== 新增：通知 ChatModifier 跳过本条消息 ==========
+            ChatModifier.ignoreNextMessage = true;
             try {
                 mc.player.networkHandler.sendChatMessage(encryptedMessage);
             } finally {
                 // 无论是否异常，都重置标志，避免影响后续消息
-                ChatAppend.ignoreNextMessage = false;
+                ChatModifier.ignoreNextMessage = false;
             }
             // ======================================================
         }

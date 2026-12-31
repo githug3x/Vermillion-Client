@@ -84,6 +84,7 @@ public class SpearFix extends Module {
 
    public SpearFix() {
       super("SpearFix", Module.Category.Render);
+      this.setChinese("长矛修复");
       INSTANCE = this;
       registerSounds();
       registerModels();

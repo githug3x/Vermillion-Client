@@ -223,23 +223,36 @@ public class MainMenuScreen extends Screen {
         }
 
         MatrixStack matrices = context.getMatrices();
+        Text brand = Text.literal("VERMILLION").styled(style -> style.withBold(true));
+        float brandScale = 1.8f;
+        float brandWidth = client.textRenderer.getWidth(brand) * brandScale;
+        float logoSize = 44.0f;
+        float gap = 10.0f;
+        float rowWidth = logoSize + gap + brandWidth;
+        float rowX = centerX - rowWidth / 2.0f;
+        float rowY = 18.0f;
+
+        // 品牌 Logo + 发光
+        Render2DUtil.drawGlow(matrices, rowX - 6.0f, rowY - 6.0f, logoSize + 12.0f, logoSize + 12.0f,
+                new Color(255, 78, 60, 55).getRGB());
+        context.drawTexture(dev.speedom.vermillion.api.utils.render.Branding.LOGO,
+                (int) rowX, (int) rowY, 44, 44, 0, 0, 256, 256, 256, 256);
+
+        // 品牌文字
         matrices.push();
+        matrices.translate(rowX + logoSize + gap, rowY + 9.0f, 0.0f);
+        matrices.scale(brandScale, brandScale, 1.0f);
+        context.drawTextWithShadow(client.textRenderer, brand, 0, 0, new Color(255, 255, 255, 245).getRGB());
+        matrices.pop();
 
-        float titleX = centerX;
-        float titleY = 20.0f; // 保持原来的标题位置
-
-        matrices.translate(titleX, titleY, 0);
-        matrices.scale(TITLE_FONT_SCALE, TITLE_FONT_SCALE, 1.0f);
-
+        // 玩家问候语
         Text title = Text.literal(titleText).styled(style -> style.withBold(true));
-
-        float scaledTextWidth = client.textRenderer.getWidth(title) * TITLE_FONT_SCALE;
-
-        context.drawTextWithShadow(client.textRenderer, title,
-                (int)(-scaledTextWidth / (2 * TITLE_FONT_SCALE)),
-                0,
-                titleColor.getRGB());
-
+        float greetingScale = 1.25f;
+        float scaledTextWidth = client.textRenderer.getWidth(title) * greetingScale;
+        matrices.push();
+        matrices.translate(centerX - scaledTextWidth / 2.0f, 72.0f, 0.0f);
+        matrices.scale(greetingScale, greetingScale, 1.0f);
+        context.drawTextWithShadow(client.textRenderer, title, 0, 0, titleColor.getRGB());
         matrices.pop();
     }
 

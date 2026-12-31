@@ -154,7 +154,7 @@ public class ModuleManager implements Wrapper {
         this.addModule(new AutoQueue());
         //this.addModule(new WindowTitle());
         //this.addModule(new AntiAnchor());
-        this.addModule(new ChatAppend());
+        this.addModule(new ChatModifier());
         this.addModule(new BowKiller());
         this.addModule(new Debug());
         this.addModule(new RespawnSpoof());

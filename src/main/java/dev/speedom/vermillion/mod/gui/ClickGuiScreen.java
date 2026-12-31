@@ -13,6 +13,7 @@ package dev.speedom.vermillion.mod.gui;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.speedom.vermillion.Vermillion;
 import dev.speedom.vermillion.api.utils.Wrapper;
+import dev.speedom.vermillion.api.utils.render.Render2DUtil;
 import dev.speedom.vermillion.mod.Mod;
 import dev.speedom.vermillion.mod.gui.items.Component;
 import dev.speedom.vermillion.mod.gui.items.Item;
@@ -20,6 +21,7 @@ import dev.speedom.vermillion.mod.gui.items.buttons.ModuleButton;
 import dev.speedom.vermillion.mod.modules.Module;
 import dev.speedom.vermillion.mod.modules.impl.client.ClickGui;
 
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Comparator;
 import net.minecraft.client.gui.DrawContext;
@@ -124,10 +126,24 @@ extends Screen {
     }
 
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        float keyCodec = (float)ClickGui.getInstance().alphaValue;
+        float glassFactor = ClickGui.getInstance().liquidGlass.getValue()
+                ? ClickGui.getInstance().glassOpacity.getValueFloat() / 255.0f : 1.0f;
+        float keyCodec = (float)ClickGui.getInstance().alphaValue * glassFactor;
         Item.context = context;
         if (!fadeRendering) {
-            this.renderBackground(context, mouseX, mouseY, delta);
+            if (ClickGui.getInstance().liquidGlass.getValue()) {
+                // 液体玻璃：背景做真实模糊、色彩增强与边缘折射，再叠加随透明度变化的暗幕
+                if (Vermillion.BLUR != null) {
+                    Vermillion.BLUR.applyLiquidGlass(ClickGui.getInstance().radius.getValueFloat(),
+                            0.0f, 0.0f, context.getScaledWindowWidth(), context.getScaledWindowHeight(),
+                            0.0f, glassFactor);
+                }
+                Render2DUtil.drawRect(context.getMatrices(), 0.0f, 0.0f,
+                        context.getScaledWindowWidth(), context.getScaledWindowHeight(),
+                        new Color(8, 12, 18, Math.round(55.0f * glassFactor)).getRGB());
+            } else {
+                this.renderBackground(context, mouseX, mouseY, delta);
+            }
         }
         this.layout(context.getScaledWindowWidth());
         RenderSystem.setShaderColor((float)1.0f, (float)1.0f, (float)1.0f, (float)keyCodec);

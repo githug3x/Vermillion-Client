@@ -103,8 +103,29 @@ extends Mod {
         if (ClickGui.getInstance().font.getValue()) {
             FontManager.ui.drawString(context.getMatrices(), text, (double)((int)x), (double)((int)y), color, ClickGui.getInstance().shadow.getValue());
         } else {
-            context.drawText(Item.mc.textRenderer, text, (int)x, (int)y, color, ClickGui.getInstance().shadow.getValue());
+            float scale = getVanillaFontScale();
+            if (Math.abs(scale - 1.0f) > 0.001f) {
+                context.getMatrices().push();
+                context.getMatrices().translate(x, y, 0.0);
+                context.getMatrices().scale(scale, scale, 1.0f);
+                context.drawText(Item.mc.textRenderer, text, 0, 0, color, ClickGui.getInstance().shadow.getValue());
+                context.getMatrices().pop();
+            } else {
+                context.drawText(Item.mc.textRenderer, text, (int)x, (int)y, color, ClickGui.getInstance().shadow.getValue());
+            }
         }
+    }
+
+    /** 原版字体与自定义字体当前字号保持同步的比例。 */
+    public static float getVanillaFontScale() {
+        if (FontManager.ui == null) {
+            return 1.0f;
+        }
+        float customHeight = FontManager.ui.getFontHeight();
+        if (customHeight <= 0.0f) {
+            return 1.0f;
+        }
+        return customHeight / 9.0f;
     }
 
     /** 按比例绘制文本，用于模块名称与设置文字的字号层级区分。 */
@@ -121,14 +142,22 @@ extends Mod {
             return (int)FontManager.ui.getFontHeight();
         }
         Objects.requireNonNull(Item.mc.textRenderer);
-        return 9;
+        return Math.max(1, Math.round(9.0f * getVanillaFontScale()));
     }
 
     protected int getWidth(String s) {
+        return getRawTextWidth(s);
+    }
+
+    /** 不依赖具体按钮实例的原始文本宽度，用于统一计算模块名缩放。 */
+    public static int getRawTextWidth(String s) {
+        if (s == null) {
+            return 0;
+        }
         if (ClickGui.getInstance().font.getValue()) {
             return (int)FontManager.ui.getWidth(s);
         }
-        return Item.mc.textRenderer.getWidth(s);
+        return Math.round(Item.mc.textRenderer.getWidth(s) * getVanillaFontScale());
     }
 }
 
