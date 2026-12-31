@@ -120,8 +120,10 @@ MaceAura 的增强版本，提供更丰富的攻击模式与更细的目标控�
 前往 [Releases](https://github.com/githug3x/Vermillion-Client/releases/tag/1.1) 下载最新构建：
 
 - `vermillion-1.1.jar`
+- 官方下载：<https://github.com/githug3x/Vermillion-Client/releases/download/1.1/vermillion-1.1.jar>
+- 镜像加速（v4.gh-proxy.org）：<https://v4.gh-proxy.org/https://github.com/githug3x/Vermillion-Client/releases/download/1.1/vermillion-1.1.jar>
 
-官网同时提供由 gh-proxy.com 提供的多个 GitHub 加速镜像下载入口：<https://vermillion-client.pages.dev/#download>
+官网同时提供由 v4.gh-proxy.org 提供的推荐加速入口与 gh-proxy 多节点镜像下载：<https://vermillion-client.pages.dev/#download>
 
 ### 环境要求
 
